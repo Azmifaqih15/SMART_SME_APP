@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:smart_sme_app/app/data/providers/auth_provider.dart';
+import 'package:get_storage/get_storage.dart';
 
 class RegisterController extends GetxController {
-  final authProvider = AuthProvider();
+  final box = GetStorage();
 
   final nameController = TextEditingController();
   final emailController = TextEditingController();
@@ -29,7 +29,6 @@ class RegisterController extends GetxController {
   }
 
   void register() async {
-
     // Validasi field
     if (nameController.text.isEmpty ||
         emailController.text.isEmpty ||
@@ -47,39 +46,32 @@ class RegisterController extends GetxController {
     isLoading.value = true;
 
     try {
-      final response = await authProvider.register(
-        nameController.text,
-        emailController.text,
-        passwordController.text,
-      );
-
-      if (response.statusCode == 201 ||
-          response.statusCode == 200) {
-
+      final existingEmail = box.read('email');
+      if (existingEmail != null && existingEmail == emailController.text) {
         Get.snackbar(
-          "Sukses",
-          "Akun berhasil dibuat, silakan login",
+          "Error",
+          "Email ini sudah terdaftar. Silakan gunakan email lain atau login.",
         );
-
-        Get.offNamed('/login');
-
-      } else {
-
-        Get.snackbar(
-          "Gagal",
-          response.body['message'] ?? "Terjadi kesalahan",
-        );
+        return;
       }
 
-    } catch (e) {
+      box.write('name', nameController.text);
+      box.write('email', emailController.text);
+      box.write('password', passwordController.text);
+      box.write('isLogin', false);
 
       Get.snackbar(
-        "Error",
-        e.toString(),
+        "Sukses",
+        "Akun berhasil dibuat, silakan login",
       );
 
+      Get.offNamed('/login');
+    } catch (e) {
+      Get.snackbar(
+        "Error",
+        "Terjadi kesalahan saat menyimpan data: $e",
+      );
     } finally {
-
       isLoading.value = false;
     }
   }

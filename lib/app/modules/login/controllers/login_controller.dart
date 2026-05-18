@@ -2,7 +2,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:flutter/foundation.dart';
 // Pastikan path import ini sesuai dengan lokasi file AuthService Anda
-import 'package:smart_sme_app/app/data/services/auth_service.dart'; 
+import 'package:smart_sme_app/app/data/services/auth_service.dart';
 
 class LoginController extends GetxController {
   final box = GetStorage();
@@ -41,7 +41,7 @@ class LoginController extends GetxController {
     }
 
     isLoading.value = true;
-    await Future.delayed(const Duration(seconds: 1)); 
+    await Future.delayed(const Duration(seconds: 1));
 
     final savedEmail = box.read('email');
     final savedPassword = box.read('password');
@@ -49,7 +49,7 @@ class LoginController extends GetxController {
     if (email.value == savedEmail && password.value == savedPassword) {
       box.write('isLogin', true);
       Get.snackbar("Success", "Login berhasil");
-      Get.offAllNamed('/home');
+      Get.offAllNamed('/dashboard');
     } else {
       Get.snackbar("Error", "Email atau Password salah");
     }
@@ -60,7 +60,7 @@ class LoginController extends GetxController {
   Future<void> loginWithFaceID() async {
     bool success;
     if (kIsWeb) {
-      success = true; 
+      success = true;
     } else {
       success = await authService.authenticate();
     }
@@ -73,5 +73,12 @@ class LoginController extends GetxController {
       // Notifikasi gagal sesuai standar Penjamin Mutu [cite: 46, 47]
       Get.snackbar("Error", "Gagal autentikasi biometrik");
     }
+  }
+
+  Future<void> loginWithGoogle() async {
+    Get.snackbar(
+      "Info",
+      "Login Google belum tersedia. Silakan implementasikan integrasi Google Auth.",
+    );
   }
 }

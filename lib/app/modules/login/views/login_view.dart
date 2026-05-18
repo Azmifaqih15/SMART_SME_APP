@@ -32,7 +32,7 @@ class LoginView extends GetView<LoginController> {
                   const SizedBox(height: 80),
 
                   const Text(
-                    "Welcome Back",
+                    "Selamat Datang ",
                     style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
@@ -43,7 +43,7 @@ class LoginView extends GetView<LoginController> {
                   const SizedBox(height: 8),
 
                   const Text(
-                    "Enter your credentials to access your dashboard.",
+                    "Masukan email dan password untuk menuju dashboard.",
                     style: TextStyle(color: Colors.grey),
                   ),
 
@@ -78,8 +78,7 @@ class LoginView extends GetView<LoginController> {
                         hint: "", // Kosong agar lebih clean
                         icon: Icons.lock_outline,
                         isPassword: !controller.isPasswordVisible.value,
-                        onChanged: (val) =>
-                            controller.password.value = val,
+                        onChanged: (val) => controller.password.value = val,
                         suffixIcon: IconButton(
                           icon: Icon(
                             controller.isPasswordVisible.value
@@ -137,6 +136,10 @@ class LoginView extends GetView<LoginController> {
 
                   _buildFaceIDButton(),
 
+                  const SizedBox(height: 16),
+
+                  _buildGoogleButton(),
+
                   const SizedBox(height: 30),
 
                   Center(
@@ -154,8 +157,7 @@ class LoginView extends GetView<LoginController> {
                   const Center(
                     child: Text(
                       "SMART-SME V4.2.0 • PRIVACY POLICY",
-                      style:
-                          TextStyle(fontSize: 10, color: Colors.grey),
+                      style: TextStyle(fontSize: 10, color: Colors.grey),
                     ),
                   ),
                 ],
@@ -198,7 +200,8 @@ class LoginView extends GetView<LoginController> {
           borderSide: BorderSide.none,
         ),
         // Menambahkan content padding agar teks tidak terlalu menempel ke atas
-        contentPadding: const EdgeInsets.symmetric(vertical: 18, horizontal: 15),
+        contentPadding:
+            const EdgeInsets.symmetric(vertical: 18, horizontal: 15),
       ),
     );
   }
@@ -220,6 +223,34 @@ class LoginView extends GetView<LoginController> {
             Text(
               "Face ID Login",
               style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGoogleButton() {
+    return InkWell(
+      onTap: controller.loginWithGoogle,
+      child: Container(
+        height: 55,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border.all(color: Colors.grey.shade300),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: const Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.g_mobiledata, size: 24, color: Colors.red),
+            SizedBox(width: 10),
+            Text(
+              "Login dengan Google",
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
             ),
           ],
         ),
