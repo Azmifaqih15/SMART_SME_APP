@@ -7,7 +7,7 @@ class ProductDetailView extends GetView<ProductDetailController> {
 
   @override
   Widget build(BuildContext context) {
-    const Color primaryColor = Color(0xFF0A1F44); // Sesuai tema
+    const Color primaryColor = Color.fromARGB(255, 64, 129, 240); // Sesuai tema
     const Color bgColor =
         Color(0xFFF8FAFC); // Latar belakang kebiruan super terang
 
