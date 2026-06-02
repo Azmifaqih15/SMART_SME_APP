@@ -7,13 +7,16 @@ class ProfileView extends GetView<ProfileController> {
 
   @override
   Widget build(BuildContext context) {
-    const Color indigoColor = Color(0xFF4F46E5); 
+    const Color indigoColor = Color(0xFF4F46E5);
 
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
         title: const Text('Profile Settings',
-            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 18)),
+            style: TextStyle(
+                color: Colors.black,
+                fontWeight: FontWeight.bold,
+                fontSize: 18)),
         backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
@@ -22,7 +25,7 @@ class ProfileView extends GetView<ProfileController> {
         child: Column(
           children: [
             const SizedBox(height: 40),
-            
+
             // --- FOTO PROFIL DENGAN IKON EDIT ---
             Center(
               child: Stack(
@@ -31,12 +34,14 @@ class ProfileView extends GetView<ProfileController> {
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: indigoColor.withOpacity(0.2), width: 2),
+                      border: Border.all(
+                          color: indigoColor.withOpacity(0.2), width: 2),
                     ),
                     child: const CircleAvatar(
                       radius: 60,
                       backgroundColor: Color(0xFFF1F5F9),
-                      child: Icon(Icons.person_rounded, size: 80, color: indigoColor),
+                      child: Icon(Icons.person_rounded,
+                          size: 80, color: indigoColor),
                     ),
                   ),
                   Positioned(
@@ -50,27 +55,38 @@ class ProfileView extends GetView<ProfileController> {
                           color: indigoColor,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(Icons.edit_rounded, color: Colors.white, size: 20),
+                        child: const Icon(Icons.edit_rounded,
+                            color: Colors.white, size: 20),
                       ),
                     ),
                   ),
                 ],
               ),
             ),
-            
+
             const SizedBox(height: 20),
             Obx(() => Text(controller.name.value,
-                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF1E293B)))),
+                style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF1E293B)))),
             Obx(() => Text(controller.email.value,
                 style: TextStyle(fontSize: 14, color: Colors.grey[500]))),
-            
+
             const SizedBox(height: 40),
-            
-            // --- MENU LIST (BIAR LEBIH PROFESIONAL) ---
-            _buildMenuTile(Icons.business_center_rounded, "Business Information", "Manage store & warehouse"),
-            _buildMenuTile(Icons.security_rounded, "Security", "Password & Biometrics"),
-            _buildMenuTile(Icons.language_rounded, "Language", "English (US)"),
-            
+
+            // --- MENU LIST ---
+            _buildMenuTile(Icons.business_center_rounded,
+                "Business Information", "Manage store & warehouse",
+                onTap: () {}),
+
+            // --- FITUR BARU: PENGATURAN FACE ID ---
+            _buildBiometricToggleTile(indigoColor),
+
+            _buildMenuTile(Icons.notifications_active_rounded, "Notifications",
+                "Manage notification preferences",
+                onTap: () {}),
+
             const SizedBox(height: 40),
 
             // --- BUTTON LOGOUT ---
@@ -81,12 +97,14 @@ class ProfileView extends GetView<ProfileController> {
                 child: ElevatedButton.icon(
                   onPressed: controller.logout,
                   icon: const Icon(Icons.logout_rounded, size: 18),
-                  label: const Text("Log Out Account", style: TextStyle(fontWeight: FontWeight.bold)),
+                  label: const Text("Log Out Account",
+                      style: TextStyle(fontWeight: FontWeight.bold)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.red[50],
                     foregroundColor: Colors.red,
                     elevation: 0,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15)),
                     padding: const EdgeInsets.symmetric(vertical: 15),
                   ),
                 ),
@@ -97,7 +115,7 @@ class ProfileView extends GetView<ProfileController> {
         ),
       ),
 
-      // --- BOTTOM NAVIGATION BAR DENGAN SHADOW (KONSISTEN DENGAN HALAMAN LAIN) ---
+      // --- BOTTOM NAVIGATION BAR DENGAN SHADOW ---
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: Colors.white,
@@ -105,7 +123,7 @@ class ProfileView extends GetView<ProfileController> {
             BoxShadow(
               color: Colors.black.withOpacity(0.08),
               blurRadius: 15,
-              offset: const Offset(0, -5), // Efek shadow ke atas agar sama dengan dashboard
+              offset: const Offset(0, -5),
             ),
           ],
         ),
@@ -115,33 +133,68 @@ class ProfileView extends GetView<ProfileController> {
           backgroundColor: Colors.white,
           selectedItemColor: indigoColor,
           unselectedItemColor: Colors.grey[400],
-          elevation: 0, // Elevation 0 karena kita pakai shadow dari Container
+          elevation: 0,
           onTap: controller.changePage,
           items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.grid_view_rounded), label: "Dashboard"),
-            BottomNavigationBarItem(icon: Icon(Icons.inventory_2_outlined), label: "Inventory"),
-            BottomNavigationBarItem(icon: Icon(Icons.qr_code_scanner), label: "Scan"),
-            BottomNavigationBarItem(icon: Icon(Icons.analytics_outlined), label: "Market"),
-            BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: "Profile"),
+            BottomNavigationBarItem(
+                icon: Icon(Icons.grid_view_rounded), label: "Dashboard"),
+            BottomNavigationBarItem(
+                icon: Icon(Icons.inventory_2_outlined), label: "Inventory"),
+            BottomNavigationBarItem(
+                icon: Icon(Icons.qr_code_scanner), label: "Scan"),
+            BottomNavigationBarItem(
+                icon: Icon(Icons.analytics_outlined), label: "Market"),
+            BottomNavigationBarItem(
+                icon: Icon(Icons.person_outline), label: "Profile"),
           ],
         ),
       ),
     );
   }
 
-  // --- HELPER UNTUK LIST MENU ---
-  Widget _buildMenuTile(IconData icon, String title, String subtitle) {
+  // --- HELPER UNTUK LIST MENU STANDAR ---
+  Widget _buildMenuTile(IconData icon, String title, String subtitle,
+      {required VoidCallback onTap}) {
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 30, vertical: 5),
       leading: Container(
         padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(color: const Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(12)),
+        decoration: BoxDecoration(
+            color: const Color(0xFFF1F5F9),
+            borderRadius: BorderRadius.circular(12)),
         child: Icon(icon, color: const Color(0xFF1E293B), size: 22),
       ),
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+      title: Text(title,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
       subtitle: Text(subtitle, style: const TextStyle(fontSize: 12)),
-      trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16, color: Colors.grey),
-      onTap: () {},
+      trailing: const Icon(Icons.arrow_forward_ios_rounded,
+          size: 16, color: Colors.grey),
+      onTap: onTap,
+    );
+  }
+
+  // --- HELPER KHUSUS UNTUK TOGGLE FACE ID ---
+  Widget _buildBiometricToggleTile(Color activeColor) {
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 30, vertical: 5),
+      leading: Container(
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+            color: const Color(0xFFF1F5F9),
+            borderRadius: BorderRadius.circular(12)),
+        child: const Icon(Icons.face_retouching_natural_rounded,
+            color: Color(0xFF1E293B), size: 22),
+      ),
+      title: const Text("Face ID Login",
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+      subtitle: const Text("Enable biometric authentication",
+          style: TextStyle(fontSize: 12)),
+      trailing: Obx(() => Switch(
+            value: controller.isFaceIdEnabled.value,
+            onChanged: (value) => controller.toggleFaceId(value),
+            activeColor: activeColor,
+            activeTrackColor: activeColor.withOpacity(0.3),
+          )),
     );
   }
 }

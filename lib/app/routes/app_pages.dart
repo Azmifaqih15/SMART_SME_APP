@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 
 import '../modules/dashboard/bindings/dashboard_binding.dart';
 import '../modules/dashboard/views/dashboard_view.dart';
+import '../modules/face_login/bindings/face_login_binding.dart';
+import '../modules/face_login/views/face_login_view.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/inventory/bindings/inventory_binding.dart';
 import '../modules/inventory/views/inventory_view.dart';
@@ -9,6 +11,8 @@ import '../modules/login/bindings/login_binding.dart';
 import '../modules/login/views/login_view.dart';
 import '../modules/market/bindings/market_binding.dart';
 import '../modules/market/views/market_view.dart';
+import '../modules/product_detail/bindings/product_detail_binding.dart';
+import '../modules/product_detail/views/product_detail_view.dart';
 import '../modules/profile/bindings/profile_binding.dart';
 import '../modules/profile/views/profile_view.dart';
 import '../modules/register/bindings/register_binding.dart';
@@ -64,13 +68,24 @@ class AppPages {
     ),
     GetPage(
       name: Routes.MARKET, // Menggunakan konstanta tunggal
-      page: () => const MarketView(), // Mengarah ke tampilan Market yang Anda mau
+      page: () =>
+          const MarketView(), // Mengarah ke tampilan Market yang Anda mau
       binding: MarketBinding(),
     ),
     GetPage(
       name: Routes.PROFILE,
       page: () => const ProfileView(),
       binding: ProfileBinding(),
+    ),
+    GetPage(
+      name: Routes.FACE_LOGIN,
+      page: () => const FaceLoginView(),
+      binding: FaceLoginBinding(),
+    ),
+    GetPage(
+      name: _Paths.PRODUCT_DETAIL,
+      page: () => const ProductDetailView(),
+      binding: ProductDetailBinding(),
     ),
   ];
 }

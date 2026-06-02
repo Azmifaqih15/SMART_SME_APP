@@ -9,10 +9,17 @@ class ProfileController extends GetxController {
   var name = "John Doe".obs;
   var email = "john@business.com".obs;
 
+  // 🔥 FITUR BARU: Variabel Reaktif untuk Switch Face ID
+  var isFaceIdEnabled = false.obs;
+
   @override
   void onInit() {
     super.onInit();
 
+    // 🔥 FITUR BARU: Baca status Face ID dari memori lokal (GetStorage)
+    isFaceIdEnabled.value = box.read('isFaceIdEnabled') ?? false;
+
+    // --- Logika Bawaan Anda ---
     if (Get.arguments != null) {
       if (Get.arguments['name'] != null) {
         name.value = Get.arguments['name'];
@@ -33,6 +40,24 @@ class ProfileController extends GetxController {
         storedEmail.isNotEmpty) {
       email.value = storedEmail;
     }
+  }
+
+  // 🔥 FITUR BARU: Fungsi untuk menangani aksi toggle Face ID
+  void toggleFaceId(bool value) {
+    isFaceIdEnabled.value = value;
+    box.write('isFaceIdEnabled', value); // Simpan pilihan ke GetStorage
+
+    // Berikan umpan balik visual (opsional, agar user tahu pengaturannya tersimpan)
+    Get.snackbar(
+      'Keamanan Diperbarui',
+      value
+          ? 'Sistem otentikasi biometrik berhasil diaktifkan.'
+          : 'Sistem otentikasi biometrik dinonaktifkan.',
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: value ? Colors.green : Colors.orange,
+      colorText: Colors.white,
+      duration: const Duration(seconds: 2),
+    );
   }
 
   void editProfile() {

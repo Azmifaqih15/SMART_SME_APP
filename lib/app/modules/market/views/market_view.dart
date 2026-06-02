@@ -12,8 +12,11 @@ class MarketView extends GetView<MarketController> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        title: const Text("Market Insights", 
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 18)),
+        title: const Text("Market Insights",
+            style: TextStyle(
+                color: Colors.black,
+                fontWeight: FontWeight.bold,
+                fontSize: 18)),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -24,30 +27,32 @@ class MarketView extends GetView<MarketController> {
             // --- SUMMARY CARDS ---
             Row(
               children: [
-                _buildSummaryCard("Market Health", controller.marketHealth.value, Colors.green),
+                _buildSummaryCard("Market Health",
+                    controller.marketHealth.value, Colors.green),
                 const SizedBox(width: 12),
-                _buildSummaryCard("Price Gaps", "${controller.priceGapsCount.value} Items", Colors.orange),
+                _buildSummaryCard("Price Gaps",
+                    "${controller.priceGapsCount.value} Items", Colors.orange),
               ],
             ),
             const SizedBox(height: 25),
 
-            const Text("T-Shirt Price Monitoring", 
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+            const Text("Traked Products",
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
             const SizedBox(height: 15),
 
             // --- LIST PRODUK MARKET ---
             Obx(() => ListView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: controller.trackedProducts.length,
-              itemBuilder: (context, index) {
-                var product = controller.trackedProducts[index];
-                return _buildMarketItem(product);
-              },
-            )),
-            
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: controller.trackedProducts.length,
+                  itemBuilder: (context, index) {
+                    var product = controller.trackedProducts[index];
+                    return _buildMarketItem(product);
+                  },
+                )),
+
             const SizedBox(height: 20),
-            
+
             // ACTION BUTTON
             SizedBox(
               width: double.infinity,
@@ -58,7 +63,8 @@ class MarketView extends GetView<MarketController> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF1E293B),
                   padding: const EdgeInsets.symmetric(vertical: 15),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12)),
                 ),
               ),
             ),
@@ -82,9 +88,12 @@ class MarketView extends GetView<MarketController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+            Text(label,
+                style: const TextStyle(fontSize: 12, color: Colors.grey)),
             const SizedBox(height: 5),
-            Text(value, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: color)),
+            Text(value,
+                style: TextStyle(
+                    fontSize: 16, fontWeight: FontWeight.bold, color: color)),
           ],
         ),
       ),
@@ -99,22 +108,27 @@ class MarketView extends GetView<MarketController> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: hasGap ? Colors.orange.withOpacity(0.5) : Colors.grey[200]!),
+        border: Border.all(
+            color: hasGap ? Colors.orange.withOpacity(0.5) : Colors.grey[200]!),
       ),
       child: Column(
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(product['name'], style: const TextStyle(fontWeight: FontWeight.bold)),
+              Text(product['name'],
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: hasGap ? Colors.orange[50] : Colors.blue[50],
                   borderRadius: BorderRadius.circular(6),
                 ),
-                child: Text(product['status'], 
-                  style: TextStyle(fontSize: 10, color: hasGap ? Colors.orange : Colors.blue, fontWeight: FontWeight.bold)),
+                child: Text(product['status'],
+                    style: TextStyle(
+                        fontSize: 10,
+                        color: hasGap ? Colors.orange : Colors.blue,
+                        fontWeight: FontWeight.bold)),
               ),
             ],
           ),
@@ -133,16 +147,17 @@ class MarketView extends GetView<MarketController> {
     );
   }
 
-  Widget _priceColumn(String label, String price, {bool isBold = false, Color? color}) {
+  Widget _priceColumn(String label, String price,
+      {bool isBold = false, Color? color}) {
     return Column(
       children: [
         Text(label, style: const TextStyle(fontSize: 10, color: Colors.grey)),
         const SizedBox(height: 4),
-        Text(price, style: TextStyle(
-          fontSize: 12, 
-          fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
-          color: color ?? Colors.black87
-        )),
+        Text(price,
+            style: TextStyle(
+                fontSize: 12,
+                fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
+                color: color ?? Colors.black87)),
       ],
     );
   }
@@ -152,7 +167,12 @@ class MarketView extends GetView<MarketController> {
       height: 80,
       decoration: BoxDecoration(
         color: Colors.white,
-        boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 10, offset: const Offset(0, -2))],
+        boxShadow: [
+          BoxShadow(
+              color: Colors.black12,
+              blurRadius: 10,
+              offset: const Offset(0, -2))
+        ],
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -167,16 +187,23 @@ class MarketView extends GetView<MarketController> {
     );
   }
 
-  Widget _navItem(IconData icon, String label, int index, {bool isActive = false}) {
+  Widget _navItem(IconData icon, String label, int index,
+      {bool isActive = false}) {
     return GestureDetector(
       onTap: () => controller.changePage(index),
       behavior: HitTestBehavior.opaque,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: isActive ? const Color(0xFF1E293B) : Colors.grey[400], size: 22),
+          Icon(icon,
+              color: isActive ? const Color(0xFF1E293B) : Colors.grey[400],
+              size: 22),
           const SizedBox(height: 4),
-          Text(label, style: TextStyle(fontSize: 10, color: isActive ? const Color(0xFF1E293B) : Colors.grey[400])),
+          Text(label,
+              style: TextStyle(
+                  fontSize: 10,
+                  color:
+                      isActive ? const Color(0xFF1E293B) : Colors.grey[400])),
         ],
       ),
     );

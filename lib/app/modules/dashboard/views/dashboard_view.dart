@@ -82,7 +82,7 @@ class DashboardView extends GetView<DashboardController> {
               icon: Icons.assignment_outlined,
               title: "Predictive Restock Alert",
               desc: "3 items need restocking soon.",
-              btnText: "Order Now",
+              btnText: "View Items",
             ),
             _buildAIInsightCard(
               icon: Icons.not_interested_outlined,

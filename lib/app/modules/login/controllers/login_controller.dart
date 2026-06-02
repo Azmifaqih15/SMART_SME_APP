@@ -1,14 +1,11 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:flutter/foundation.dart';
-// Pastikan path import ini sesuai dengan lokasi file AuthService Anda
 import 'package:smart_sme_app/app/data/services/auth_service.dart';
 
 class LoginController extends GetxController {
   final box = GetStorage();
 
-  // Gunakan Get.put jika AuthService belum diinisialisasi di Binding
-  // Atau tetap Get.find jika sudah di-put di InitialBinding/LoginBinding
   late AuthService authService;
 
   @override
@@ -62,13 +59,13 @@ class LoginController extends GetxController {
     if (kIsWeb) {
       success = true;
     } else {
-      success = await authService.authenticate();
+      success = await authService.authenticateBiometric();
     }
 
     if (success) {
       box.write('isLogin', true);
       Get.snackbar("Success", "Login dengan Face ID berhasil");
-      Get.offAllNamed('/dashboard');
+      Get.offAllNamed('/face-login');
     } else {
       // Notifikasi gagal sesuai standar Penjamin Mutu [cite: 46, 47]
       Get.snackbar("Error", "Gagal autentikasi biometrik");
